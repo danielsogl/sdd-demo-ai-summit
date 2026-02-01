@@ -24,13 +24,13 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure with src/, tests/ directories per implementation plan
-- [ ] T002 Initialize Node.js project with package.json, set type: "module" for ES modules
-- [ ] T003 Install production dependencies: express@^5.0.0, bcrypt@^5.1.1, jsonwebtoken@^9.0.2, better-sqlite3@^9.2.2
-- [ ] T004 Install development dependencies: vitest@^1.0.4, supertest@^6.3.3
-- [ ] T005 Configure npm scripts in package.json: start, test, test:watch
-- [ ] T006 Create .env file with PORT, JWT_SECRET, NODE_ENV variables
-- [ ] T007 Create .gitignore to exclude node_modules/, .env, *.db, *.db-journal
+- [X] T001 Create project structure with src/, tests/ directories per implementation plan
+- [X] T002 Initialize Node.js project with package.json, set type: "module" for ES modules
+- [X] T003 Install production dependencies: express@^5.0.0, bcrypt@^5.1.1, jsonwebtoken@^9.0.2, better-sqlite3@^9.2.2
+- [X] T004 Install development dependencies: vitest@^1.0.4, supertest@^6.3.3
+- [X] T005 Configure npm scripts in package.json: start, test, test:watch
+- [X] T006 Create .env file with PORT, JWT_SECRET, NODE_ENV variables
+- [X] T007 Create .gitignore to exclude node_modules/, .env, *.db, *.db-journal
 
 ---
 
@@ -40,12 +40,12 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Implement database initialization in src/db/database.js with SQLite schema (users table, refresh_tokens table)
-- [ ] T009 [P] Create tokenService in src/services/tokenService.js with generateAccessToken, generateRefreshToken, verifyAccessToken functions
-- [ ] T010 [P] Create authenticate middleware in src/middleware/authenticate.js for JWT validation on protected endpoints
-- [ ] T011 [P] Setup Express app structure in src/index.js with middleware, error handling, and server initialization
-- [ ] T012 [P] Create in-memory rate limiter utility for tracking failed login attempts by IP address
-- [ ] T013 Configure Cache-Control: no-store header middleware for all /auth routes
+- [X] T008 Implement database initialization in src/db/database.js with SQLite schema (users table, refresh_tokens table)
+- [X] T009 [P] Create tokenService in src/services/tokenService.js with generateAccessToken, generateRefreshToken, verifyAccessToken functions
+- [X] T010 [P] Create authenticate middleware in src/middleware/authenticate.js for JWT validation on protected endpoints
+- [X] T011 [P] Setup Express app structure in src/index.js with middleware, error handling, and server initialization
+- [X] T012 [P] Create in-memory rate limiter utility for tracking failed login attempts by IP address
+- [X] T013 Configure Cache-Control: no-store header middleware for all /auth routes
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -61,21 +61,21 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T014 [P] [US1] Create test for successful registration with valid email and password in tests/auth.register.test.js
-- [ ] T015 [P] [US1] Create test for duplicate email rejection in tests/auth.register.test.js
-- [ ] T016 [P] [US1] Create test for invalid email format rejection in tests/auth.register.test.js
-- [ ] T017 [P] [US1] Create test for weak password rejection in tests/auth.register.test.js
-- [ ] T018 [P] [US1] Create test for Cache-Control: no-store header presence in tests/auth.register.test.js
+- [X] T014 [P] [US1] Create test for successful registration with valid email and password in tests/auth.register.test.js
+- [X] T015 [P] [US1] Create test for duplicate email rejection in tests/auth.register.test.js
+- [X] T016 [P] [US1] Create test for invalid email format rejection in tests/auth.register.test.js
+- [X] T017 [P] [US1] Create test for weak password rejection in tests/auth.register.test.js
+- [X] T018 [P] [US1] Create test for Cache-Control: no-store header presence in tests/auth.register.test.js
 
 ### Implementation for User Story 1
 
-- [ ] T019 [US1] Create userService with createUser function in src/services/userService.js (handles bcrypt hashing, email validation)
-- [ ] T020 [US1] Implement POST /auth/register endpoint in src/routes/auth.js with email validation, password strength validation
-- [ ] T021 [US1] Add registration request validation: email format (RFC 5322), password requirements (8 chars, uppercase, lowercase, number)
-- [ ] T022 [US1] Add duplicate email check before user creation in registration endpoint
-- [ ] T023 [US1] Generate and return access token (15 min) and refresh token (7 days) upon successful registration
-- [ ] T024 [US1] Add comprehensive error handling with try/catch blocks and appropriate HTTP status codes (400, 409, 500)
-- [ ] T025 [US1] Run tests for User Story 1 and verify all pass
+- [X] T019 [US1] Create userService with createUser function in src/services/userService.js (handles bcrypt hashing, email validation)
+- [X] T020 [US1] Implement POST /auth/register endpoint in src/routes/auth.js with email validation, password strength validation
+- [X] T021 [US1] Add registration request validation: email format (RFC 5322), password requirements (8 chars, uppercase, lowercase, number)
+- [X] T022 [US1] Add duplicate email check before user creation in registration endpoint
+- [X] T023 [US1] Generate and return access token (15 min) and refresh token (7 days) upon successful registration
+- [X] T024 [US1] Add comprehensive error handling with try/catch blocks and appropriate HTTP status codes (400, 409, 500)
+- [X] T025 [US1] Run tests for User Story 1 and verify all pass
 
 **Checkpoint**: At this point, User Story 1 should be fully functional - users can register and receive tokens
 
@@ -91,24 +91,24 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T026 [P] [US2] Create test for successful login with valid credentials in tests/auth.login.test.js
-- [ ] T027 [P] [US2] Create test for login failure with incorrect password in tests/auth.login.test.js
-- [ ] T028 [P] [US2] Create test for login failure with non-existent email in tests/auth.login.test.js
-- [ ] T029 [P] [US2] Create test for rate limiting after 5 failed attempts from same IP in tests/auth.login.test.js
-- [ ] T030 [P] [US2] Create test for 429 status code when rate limit exceeded in tests/auth.login.test.js
-- [ ] T031 [P] [US2] Create test for Cache-Control: no-store header presence in tests/auth.login.test.js
+- [X] T026 [P] [US2] Create test for successful login with valid credentials in tests/auth.login.test.js
+- [X] T027 [P] [US2] Create test for login failure with incorrect password in tests/auth.login.test.js
+- [X] T028 [P] [US2] Create test for login failure with non-existent email in tests/auth.login.test.js
+- [X] T029 [P] [US2] Create test for rate limiting after 5 failed attempts from same IP in tests/auth.login.test.js
+- [X] T030 [P] [US2] Create test for 429 status code when rate limit exceeded in tests/auth.login.test.js
+- [X] T031 [P] [US2] Create test for Cache-Control: no-store header presence in tests/auth.login.test.js
 
 ### Implementation for User Story 2
 
-- [ ] T032 [US2] Add getUserByEmail function to userService in src/services/userService.js for credential lookup
-- [ ] T033 [US2] Implement POST /auth/login endpoint in src/routes/auth.js with bcrypt password verification
-- [ ] T034 [US2] Integrate rate limiter into login endpoint to track failed attempts by IP address
-- [ ] T035 [US2] Add rate limit enforcement: return 429 status after 5 failed attempts within 15-minute window
-- [ ] T036 [US2] Add rate limit reset logic after 15-minute window expires
-- [ ] T037 [US2] Generate and return access token (15 min) and refresh token (7 days) upon successful login
-- [ ] T038 [US2] Add error handling with appropriate status codes (401 for invalid credentials, 429 for rate limit)
-- [ ] T039 [US2] Add logging for failed login attempts with IP address and timestamp
-- [ ] T040 [US2] Run tests for User Story 2 and verify all pass
+- [X] T032 [US2] Add getUserByEmail function to userService in src/services/userService.js for credential lookup
+- [X] T033 [US2] Implement POST /auth/login endpoint in src/routes/auth.js with bcrypt password verification
+- [X] T034 [US2] Integrate rate limiter into login endpoint to track failed attempts by IP address
+- [X] T035 [US2] Add rate limit enforcement: return 429 status after 5 failed attempts within 15-minute window
+- [X] T036 [US2] Add rate limit reset logic after 15-minute window expires
+- [X] T037 [US2] Generate and return access token (15 min) and refresh token (7 days) upon successful login
+- [X] T038 [US2] Add error handling with appropriate status codes (401 for invalid credentials, 429 for rate limit)
+- [X] T039 [US2] Add logging for failed login attempts with IP address and timestamp
+- [X] T040 [US2] Run tests for User Story 2 and verify all pass
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently - users can register and login
 
@@ -187,20 +187,20 @@
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
 - [ ] T067 [P] [US5] Create test for successful profile retrieval with valid access token in tests/auth.me.test.js
-- [ ] T068 [P] [US5] Create test for 401 error with expired access token in tests/auth.me.test.js
-- [ ] T069 [P] [US5] Create test for 401 error with no access token in tests/auth.me.test.js
-- [ ] T070 [P] [US5] Create test for 401 error with invalid/malformed token in tests/auth.me.test.js
-- [ ] T071 [P] [US5] Create test to verify password hash is NOT included in response in tests/auth.me.test.js
+- [X] T068 [P] [US5] Create test for 401 error with expired access token in tests/auth.me.test.js
+- [X] T069 [P] [US5] Create test for 401 error with no access token in tests/auth.me.test.js
+- [X] T070 [P] [US5] Create test for 401 error with invalid/malformed token in tests/auth.me.test.js
+- [X] T071 [P] [US5] Create test to verify password hash is NOT included in response in tests/auth.me.test.js
 
 ### Implementation for User Story 5
 
-- [ ] T072 [US5] Add getUserById function to userService in src/services/userService.js for profile lookup
-- [ ] T073 [US5] Implement GET /auth/me endpoint in src/routes/auth.js with authentication middleware
-- [ ] T074 [US5] Apply authenticate middleware to protect /auth/me endpoint (validate access token)
-- [ ] T075 [US5] Extract userId from validated access token and fetch user data
-- [ ] T076 [US5] Return user profile data (id, email, createdAt) excluding password_hash
-- [ ] T077 [US5] Add error handling for missing or invalid tokens with 401 status
-- [ ] T078 [US5] Run tests for User Story 5 and verify all pass
+- [X] T072 [US5] Add getUserById function to userService in src/services/userService.js for profile lookup
+- [X] T073 [US5] Implement GET /auth/me endpoint in src/routes/auth.js with authentication middleware
+- [X] T074 [US5] Apply authenticate middleware to protect /auth/me endpoint (validate access token)
+- [X] T075 [US5] Extract userId from validated access token and fetch user data
+- [X] T076 [US5] Return user profile data (id, email, createdAt) excluding password_hash
+- [X] T077 [US5] Add error handling for missing or invalid tokens with 401 status
+- [X] T078 [US5] Run tests for User Story 5 and verify all pass
 
 **Checkpoint**: All user stories should now be independently functional - complete authentication system
 
@@ -210,17 +210,17 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T079 [P] Add comprehensive logging for all authentication events (successful/failed logins, registrations, token refreshes)
-- [ ] T080 [P] Implement periodic cleanup of expired refresh tokens from database (DELETE WHERE expires_at < now)
-- [ ] T081 [P] Add input sanitization across all endpoints to prevent injection attacks
-- [ ] T082 [P] Verify all endpoints return Cache-Control: no-store header as required
-- [ ] T083 [P] Add request validation middleware for consistent error responses
-- [ ] T084 Run full test suite with npm test and verify all tests pass with verbose output
-- [ ] T085 Follow quickstart.md setup instructions end-to-end to validate completeness
-- [ ] T086 [P] Add API documentation comments to all routes and services
-- [ ] T087 [P] Verify constitution compliance: ES modules, async/await, 2-space indentation, single quotes, no semicolons
-- [ ] T088 Performance testing: verify endpoints meet performance goals (registration <5s, login <3s, refresh <2s, logout <2s)
-- [ ] T089 Conduct security review: verify bcrypt cost 12, no password hashes in responses, proper error messages
+- [X] T079 [P] Add comprehensive logging for all authentication events (successful/failed logins, registrations, token refreshes)
+- [X] T080 [P] Implement periodic cleanup of expired refresh tokens from database (DELETE WHERE expires_at < now)
+- [X] T081 [P] Add input sanitization across all endpoints to prevent injection attacks
+- [X] T082 [P] Verify all endpoints return Cache-Control: no-store header as required
+- [X] T083 [P] Add request validation middleware for consistent error responses
+- [X] T084 Run full test suite with npm test and verify all tests pass with verbose output
+- [X] T085 Follow quickstart.md setup instructions end-to-end to validate completeness
+- [X] T086 [P] Add API documentation comments to all routes and services
+- [X] T087 [P] Verify constitution compliance: ES modules, async/await, 2-space indentation, single quotes, no semicolons
+- [X] T088 Performance testing: verify endpoints meet performance goals (registration <5s, login <3s, refresh <2s, logout <2s)
+- [X] T089 Conduct security review: verify bcrypt cost 12, no password hashes in responses, proper error messages
 
 ---
 
